@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group texts</title>{% block head %}{% endblock %}<style>
+:root{color-scheme:light dark;--a:#0b6e69}
+body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem}
+header{display:flex;justify-content:space-between;border-bottom:3px solid var(--a);padding-bottom:.5rem}
+a{color:inherit} input,textarea,select,button{font:inherit;padding:.5rem;margin:.2rem 0;max-width:100%}
+textarea{width:100%;box-sizing:border-box;border-radius:1rem 1rem .2rem 1rem}
+button{background:var(--a);color:#fff;border:0;border-radius:.3rem;cursor:pointer}
+li{margin:.3rem 0} li form{display:inline} .note{border-left:4px solid var(--a);padding-left:.7rem}
+pre{white-space:pre-wrap;font:inherit;border:1px solid var(--a);border-radius:1rem 1rem .2rem 1rem;padding:1rem}
+</style></head><body><header><a href="/"><b>Group texts</b></a>
+{% if session.auth %}<form method="post" action="/logout"><input type="hidden" name="csrf" value="{{csrf()}}"><button>Log out</button></form>{% endif %}</header>
+{% for m in get_flashed_messages() %}<p class="note" role="status">{{m}}</p>{% endfor %}
+{% block body %}{% endblock %}</body></html>

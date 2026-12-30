@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block head %}{% if left %}<meta http-equiv="refresh" content="3">{% endif %}{% endblock %}
+{% block body %}<h1>{{"Sending, %d left"|format(left) if left else "Send finished"}}</h1><pre>{{job.body}}</pre>
+<p>"Accepted" means Twilio took the message, not that it was delivered.</p>
+<ul>{% for r in rows %}<li>{{r.phone}}: {{r.status}}</li>{% endfor %}</ul><a href="/group/{{job.group_id}}">Back to group</a>{% endblock %}

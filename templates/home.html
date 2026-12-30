@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1>Groups</h1><ul>{% for g in groups %}<li><a href="/group/{{g.id}}">{{g.name}}</a> ({{g.n}} numbers)</li>
+{% else %}<li>No groups yet. Add one below.</li>{% endfor %}</ul>
+<details {% if not groups %}open{% endif %}><summary>Add a group</summary>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="csrf" value="{{csrf()}}">
+<p><label>Group name<br><input name="name" required maxlength="80"></label></p>
+<p><label>Phone numbers, one per line<textarea name="numbers" rows="5"></textarea></label></p>
+<p><label>Or import a CSV<br><input type="file" name="csv" accept=".csv"></label></p>
+<button>Create group</button></form></details>{% endblock %}

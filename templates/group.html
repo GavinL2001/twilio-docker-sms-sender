@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block body %}
+{% set token %}<input type="hidden" name="csrf" value="{{csrf()}}">{% endset %}
+<h1>{{group.name}}</h1>
+<form method="get"><label>Template <select name="template">{% for t in templates %}<option value="{{t.id}}" {% if chosen and chosen.id==t.id %}selected{% endif %}>{{t.name}}</option>{% endfor %}</select></label> <button>Load</button></form>
+<form method="post">{{token|safe}}
+<label>Message<textarea name="message" rows="6" maxlength="1600">{{message}}</textarea></label>
+<p><button name="action" value="review">Review and send</button></p>
+<p><input name="template_name" placeholder="Template name" value="{{chosen.name if chosen else ''}}"> <button name="action" value="save_template">Save as template</button></p>
+<small>Saving with an existing name updates that template.</small></form>
+{% if chosen %}<form method="post">{{token|safe}}<input type="hidden" name="template_id" value="{{chosen.id}}"><button name="action" value="delete_template">Delete this template</button></form>{% endif %}
+<details><summary>View and edit numbers ({{numbers|length}})</summary>
+<ul>{% for n in numbers %}<li>{{n.phone}} <form method="post">{{token|safe}}<input type="hidden" name="number" value="{{n.id}}"><button name="action" value="remove">Remove</button></form></li>{% endfor %}</ul>
+<form method="post" enctype="multipart/form-data">{{token|safe}}<textarea name="numbers" rows="3" placeholder="Numbers to add"></textarea><input type="file" name="csv" accept=".csv"><button name="action" value="add">Add numbers</button></form></details>
+<details><summary>Rename or delete group</summary>
+<form method="post">{{token|safe}}<input name="name" value="{{group.name}}"><button name="action" value="rename">Rename</button></form>
+<form method="post">{{token|safe}}<label><input type="checkbox" name="sure" required> Delete this group and its history</label> <button name="action" value="delete">Delete group</button></form></details>
+{% if jobs %}<h2>Recent sends</h2><ul>{% for j in jobs %}<li><a href="/job/{{j.id}}">{{j.created}} UTC</a>: {{j.body|truncate(50)}}</li>{% endfor %}</ul>{% endif %}{% endblock %}
