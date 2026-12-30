@@ -47,6 +47,28 @@ On the first visit, enter your Twilio auth token and choose a password of at lea
 
 Each person gets an individual text. "Accepted" means Twilio took the message, not that it was delivered; check the Twilio logs for delivery.
 
+## Phone number format
+With the default `DEFAULT_COUNTRY_CODE=1` (US and Canada), all of these are saved as `+17135550142`:
+
+`713-555-0142`, `(713) 555-0142`, `713.555.0142`, `7135550142`, `1 713 555 0142`, `+17135550142`
+
+- **Other countries:** start with `+` and the country code, such as `+44 20 7946 0958`. Leave out the domestic `(0)`.
+- **Typing numbers:** put one per line, or separate them with commas or semicolons.
+- **Skipped entries:** anything with letters or extensions (`x123`), or with the wrong number of digits. The app reports how many were skipped.
+- **Duplicates:** a number is added to a group only once, even if typed in different ways.
+- **Validity:** only the format is checked, not whether the number exists or can receive texts.
+
+### CSV files
+Save the file as CSV (not `.xlsx`), under 1 MB. A column headed `phone`, `mobile`, `cell` or `number` is used if present (the first match). Otherwise every cell is checked, so remove other columns containing long numbers, such as IDs.
+
+```csv
+name,phone
+Alex,713-555-0142
+Sam,+44 20 7946 0958
+```
+
+If you change `DEFAULT_COUNTRY_CODE`, numbers without `+` have leading zeros removed and that code added. Numbers already saved are not changed.
+
 ## Manage
 | Task | Command |
 |---|---|
